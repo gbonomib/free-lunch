@@ -7,7 +7,7 @@ World Cup; no personal data, nothing proprietary. Outcomes are indexed **0 = hom
 ### `odds.csv.gz` — the moneyline time series (both books)
 
 The win/draw/loss prices for every match, from both venues, sampled through the tournament.
-Prices are **de-vigged** (each row's three probabilities sum to 1); the raw bid/ask is *not*
+Prices are **normalised** (each row's three probabilities sum to 1); the raw bid/ask is *not*
 here — see the note on spreads below.
 
 | column | meaning |
@@ -15,7 +15,7 @@ here — see the note on spreads below.
 | `match_id` | e.g. `WC2026-072` |
 | `source` | `polymarket` or `kalshi` |
 | `ts` | ISO-8601 UTC timestamp of the snapshot |
-| `p_home`, `p_draw`, `p_away` | de-vigged probabilities (sum to 1) |
+| `p_home`, `p_draw`, `p_away` | normalised probabilities (sum to 1) |
 
 Polymarket was polled more frequently than Kalshi. **That is a property of the data collection,
 not evidence about which market leads** — leadership is established separately, at equal sampling,
@@ -32,7 +32,7 @@ listed order — the World Cup is played at neutral venues.
 
 ### On bid/ask spreads
 
-The bundled prices are de-vigged **mid** prices, so they carry no spread. The one-cent (1pp)
-spread the analysis compares against was pulled **live** from each venue's public order-book API
-on the eve of the final and is recorded as a constant in `src/gapdist.py` (`LIVE_SPREAD_PP`),
-not stored as a series.
+The bundled prices are **mid** prices (normalised as above), so they carry no spread. The
+one-cent (1pp) spread the analysis compares against was pulled **live** from each venue's public
+order-book API two days before the final and is recorded as a constant in `src/gapdist.py`
+(`LIVE_SPREAD_PP`), not stored as a series.

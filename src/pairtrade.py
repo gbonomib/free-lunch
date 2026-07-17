@@ -3,7 +3,7 @@
 Two strategies, settled on the real match results:
 
   1. DIRECTIONAL — back the outcome Polymarket rates above Kalshi's price, stake 1u at Kalshi's
-     (fair, de-vigged) odds, win or lose on the result. Positive in-sample (+~17%) but the
+     (fair mid) odds, win or lose on the result. Positive in-sample (+~17%) but the
      match variance makes it statistically unprovable (wide bootstrap CI).
 
   2. MARKET-NEUTRAL PAIR — long the outcome on the leading book, short it on the trailing book.
@@ -11,7 +11,7 @@ Two strategies, settled on the real match results:
      converges toward the leading one, this is positive in essentially every match. The hedge
      is what turns an unprovable bet into a provable one.
 
-Everything is frictionless (de-vigged mid prices, no bid/ask, no fees) — see gapdist.py for why
+Everything is frictionless (mid prices, no bid/ask, no fees) — see gapdist.py for why
 that matters: the real one-cent spread is wider than the gap this harvests.
 """
 

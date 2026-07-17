@@ -36,8 +36,8 @@ Each script reproduces one claim from the essay, straight from the bundled data.
 
 - **The gap is narrower than a single tick.** `gapdist.py`. The moment-to-moment disagreement
   between the two books is a **median of 0.63pp** and clears 1pp only **13%** of the time. Both
-  books quote a **one-cent (1pp) spread** (pulled live from each venue's order-book API on the eve
-  of the final). So ~87% of the time the mispricing sits inside a single tick — real in the
+  books quote a **one-cent (1pp) spread** (pulled live from each venue's order-book API two days
+  before the final). So ~87% of the time the mispricing sits inside a single tick — real in the
   mid-prices, gone at the touch.
 
 ## Reproduce
@@ -55,7 +55,8 @@ No database, no network — everything reads the CSVs in `data/` (see [`data/REA
 
 ## Caveats
 
-All P&L is **frictionless** — de-vigged mid prices, no bid/ask, no fees. That is the point of
+All P&L is **frictionless** — mid prices normalised to sum to one, no bid/ask, no fees. That is
+the point of
 `gapdist.py`: the real spread is wider than the gap, so the statistical edge does not survive
 execution on these two books. Kalshi additionally charges trading fees that Polymarket does not.
 "Home"/"away" is only the listed fixture order; the tournament is played at neutral venues.

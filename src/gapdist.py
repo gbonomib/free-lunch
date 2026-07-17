@@ -6,11 +6,11 @@ harvest, versus how wide is the bid-ask spread you would cross to harvest it?
 
 Over every pre-match moment, the best outcome's |Polymarket - Kalshi| gap is a MEDIAN of ~0.63
 probability points and clears 1pp only ~13% of the time. Both books quote a one-cent (1pp) spread
-(measured live on the World Cup final; see LIVE_SPREAD below) — so the typical mispricing is
+(measured live on the World Cup final's book; see LIVE_SPREAD below) — so the typical mispricing is
 narrower than a single tick. Real in the mid-prices, gone at the touch.
 
-The one-cent figure is not in the bundled data (which are de-vigged mids). It was pulled live from
-each venue's public order-book API on the eve of the final and is recorded here for the record.
+The one-cent figure is not in the bundled data (which are mids). It was pulled live from each
+venue's public order-book API two days before the final and is recorded here for the record.
 """
 
 from __future__ import annotations
@@ -19,9 +19,10 @@ import numpy as np
 
 from common import ff, load_kickoffs, load_odds, load_results
 
-# Live order-book snapshot, eve of the final (Spain v Argentina), both venues:
-#   bid-ask spread = 1 cent (1.0pp) on all three outcomes.
-#   Polymarket depth ~$2-4M resting per outcome, $0.1-0.7M daily volume; Kalshi thin.
+# Live order-book snapshot, 2026-07-17 (two days before the final, Spain v Argentina):
+#   bid-ask spread = 1 cent (1.0pp) on all three outcomes, on BOTH venues.
+#   Depth within 5c of the touch: Polymarket $1.4-4.4M per outcome, Kalshi $1.9-3.4M.
+#   Kalshi fee (published quadratic schedule, 0.07*p*(1-p)): ~1.4-1.7c/contract at these prices.
 LIVE_SPREAD_PP = 1.0
 
 

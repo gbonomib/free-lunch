@@ -1,8 +1,8 @@
 """Shared data access for the analysis scripts.
 
 Everything reads the bundled CSVs under ``data/`` — there is no external database and no
-network call. Prices are the two books' de-vigged win/draw/loss probabilities (they already
-sum to 1); outcomes are indexed 0 = home, 1 = draw, 2 = away throughout.
+network call. Prices are the two books' win/draw/loss probabilities, normalised to sum to 1;
+outcomes are indexed 0 = home, 1 = draw, 2 = away throughout.
 """
 
 from __future__ import annotations
@@ -66,14 +66,14 @@ def ff(series: Series, t: float) -> tuple[float, float, float] | None:
     return v
 
 
-def _devig(h: float, d: float, a: float) -> tuple[float, float, float]:
+def _normalise(h: float, d: float, a: float) -> tuple[float, float, float]:
     s = h + d + a
     return (h / s, d / s, a / s) if s else (1 / 3, 1 / 3, 1 / 3)
 
 
 def blended_series(books: dict[str, Series]) -> Series:
-    """Equal-weight de-vigged blend of the two books at every snapshot time, each source
-    forward-filled. Mirrors how the live engine combined Polymarket and Kalshi."""
+    """Equal-weight blend of the two books at every snapshot time, normalised to sum to 1,
+    each source forward-filled. Mirrors how the live engine combined Polymarket and Kalshi."""
     srcs = list(books.values())
     times = sorted({t for s in srcs for t, _ in s})
     out: Series = []
@@ -81,7 +81,7 @@ def blended_series(books: dict[str, Series]) -> Series:
         vals = [v for s in srcs if (v := ff(s, t)) is not None]
         if not vals:
             continue
-        out.append((t, _devig(*(sum(v[o] for v in vals) / len(vals) for o in range(3)))))
+        out.append((t, _normalise(*(sum(v[o] for v in vals) / len(vals) for o in range(3)))))
     return out
 
 
