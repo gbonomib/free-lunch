@@ -82,4 +82,4 @@ if __name__ == "__main__":
     r = pair_trade()
     print(f"  n={r['n']}  total P&L={r['total']*100:+.2f}pp  per-match={r['per_match']*100:+.3f}pp  "
           f"t={r['t']:+.1f}  matches profitable={r['frac_positive']:.0%}")
-    print("\nDirectional: big edge, unprovable (variance). Pair: tiny edge, bulletproof (hedged).")
+    print("\nDirectional: big edge, unprovable (variance). Pair: tiny edge, provable (hedged).")

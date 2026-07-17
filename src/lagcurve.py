@@ -4,9 +4,10 @@ Model a book as a lagged mirror of the live blend: the payout quote at time t is
 it stood at t - L. Betting the live blend and being paid at the stale quote, the value-ratio
 edge is  edge(L) = E[ max_o p_o(t) / q_o(t - L) ] - 1,  averaged over matches.
 
-Reproduces the note's curve: ~0.5% at a 5-min lag, ~4.8% (median 3.0%) at an hour, plateauing
-near 8% by a day — always well below the frozen book's ~16%. Prints mean and median; the median
-is ~0 below a quarter-hour (the typical match hasn't moved) then tracks the mean a step behind.
+Reproduces the note's curve: ~0.5% at a 5-min lag (median zero — the typical match hasn't moved),
+4.8% (median 3.0%) at an hour, 8% at a day, ~11% at a week, and 14.6% at a fortnight — roughly the
+horizon the real book stood frozen for, where the curve closes on the frozen book's ~16%. The match
+count falls with the lag (102 matches with an hour of history, 36 with a fortnight).
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ import numpy as np
 
 from common import blended_series, ff, load_kickoffs, load_odds, load_results
 
-LAGS_MIN = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 360, 720, 1440, 2880, 4320]
+LAGS_MIN = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 360, 720, 1440, 2880, 4320, 7200, 10080, 20160]
 
 
 def edge_at(series_by_match, ko, L: float) -> np.ndarray:

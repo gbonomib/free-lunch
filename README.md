@@ -21,16 +21,18 @@ Each script reproduces one claim from the essay, straight from the bundled data.
   **0.46 vs 0.05** at 60 minutes — Kalshi with almost no power to anticipate Polymarket. The lead
   survives equal sampling.
 
-- **Betting the match is unprovable; the hedged pair trade is bulletproof.** `pairtrade.py`.
+- **Betting the match is unprovable; the hedged pair trade is provable.** `pairtrade.py`.
   Backing the value outcome at the trailing book's odds and settling on the result returns +17%
-  in-sample — but the match variance leaves a 90% CI of roughly **[−24%, +63%]**: unconfirmable.
-  Go market-neutral instead (long the outcome on the leading book, short it on the trailing one)
-  and the result cancels; only convergence remains. That trade is **positive in 100% of the 102
-  matches** (t ≈ 13). The hedge is what turns an unprovable bet into a provable one.
+  in-sample (96 bets) — but the match variance leaves a 90% CI of roughly **[−24%, +63%]**:
+  unconfirmable. Go market-neutral instead (long the outcome on the leading book, short it on the
+  trailing one) and the result cancels; only convergence remains. That trade is **positive in 100%
+  of the 102 matches** (t ≈ 13). The hedge is what turns an unprovable bet into a provable one.
 
-- **A lag is worth only a few percent.** `lagcurve.py`. Treating a book as a lagged mirror of the
-  live blend, the value-ratio edge is ~0.5% at a 5-minute lag, **4.8% (median 3.0%) at an hour**,
-  plateauing near 8% by a day — always well short of the ~16% a book *frozen* for a fortnight gives.
+- **The frozen book's edge is mostly accumulated lag.** `lagcurve.py`. Treating a book as a lagged
+  mirror of the live blend, the value-ratio edge is ~0.5% at a 5-minute lag (median zero),
+  **4.8% (median 3.0%) at an hour**, 8% by a day. Pushed to a fortnight — roughly the horizon the
+  real book stood frozen for — it reaches **14.6%** on the 36 matches with that much history,
+  closing on the frozen book's ~16%.
 
 - **The gap is narrower than a single tick.** `gapdist.py`. The moment-to-moment disagreement
   between the two books is a **median of 0.63pp** and clears 1pp only **13%** of the time. Both
