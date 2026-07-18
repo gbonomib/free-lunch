@@ -5,7 +5,7 @@ Can you arbitrage one prediction market against another that trails it?
 During the 2026 World Cup, two independent books priced every match: **Polymarket** and
 **Kalshi**. This repo is the data and the code behind a short investigation into whether one
 of them leads the other, and whether the resulting mispricing is worth trading. It's the
-companion to the essay *Free lunch* (link on publication).
+companion to the essay [*Free lunch*](https://gbonomib.com/appunti/free-lunch/).
 
 Short answer: **the lead is real and provable, but the edge lives inside the bid-ask spread.**
 
