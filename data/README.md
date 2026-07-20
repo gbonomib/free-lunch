@@ -23,7 +23,8 @@ in `src/leadlag.py`.
 
 ### `results.csv` — final scores
 
-`match_id`, `score_home`, `score_away` for the 102 finished matches (regulation/AET as recorded).
+`match_id`, `score_home`, `score_away` for all 104 matches (regulation/AET as recorded) — the
+full tournament, third-place play-off and final included.
 
 ### `matches.csv` — fixtures
 

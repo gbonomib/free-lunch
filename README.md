@@ -17,16 +17,16 @@ Each script reproduces one claim from the essay, straight from the bundled data.
   "fast" because it's polled more often; it leads only if it *anticipates the other's trend*. Put
   both books on the same time grid and run a Granger test (each book's past move predicting the
   other's *future* move, controlling for the other's own momentum, strictly past-to-future).
-  Polymarket leads Kalshi **0.38 vs 0.14** (t = 42 vs 12) at a 30-minute grid, widening to
+  Polymarket leads Kalshi **0.38 vs 0.13** (t = 43 vs 12) at a 30-minute grid, widening to
   **0.46 vs 0.05** at 60 minutes — Kalshi with almost no power to anticipate Polymarket. The lead
   survives equal sampling.
 
 - **Betting the match is unprovable; the hedged pair trade is provable.** `pairtrade.py`.
-  Backing the value outcome at the trailing book's odds and settling on the result returns +17%
-  in-sample (96 bets) — but the match variance leaves a 90% CI of roughly **[−24%, +63%]**:
+  Backing the value outcome at the trailing book's odds and settling on the result returns +14%
+  in-sample (98 bets) — but the match variance leaves a 90% CI of roughly **[−25%, +59%]**:
   unconfirmable. Go market-neutral instead (long the outcome on the leading book, short it on the
   trailing one) and the result cancels; only convergence remains. That trade is **positive in 100%
-  of the 102 matches** (t ≈ 13). The hedge is what turns an unprovable bet into a provable one.
+  of the 104 matches** (t ≈ 13). The hedge is what turns an unprovable bet into a provable one.
 
 - **The frozen book's edge is mostly accumulated lag.** `lagcurve.py`. Treating a book as a lagged
   mirror of the live blend, the value-ratio edge is ~0.5% at a 5-minute lag (median zero),
